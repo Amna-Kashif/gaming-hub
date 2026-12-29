@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+@source '../../../../packages/shared/src';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- GameHub design tokens ----------
+   Warm ivory surfaces, deep forest green as the brand colour, dusty blue as the accent, mustard for decoration.
+   Every colour is a CSS variable so light and dark themes share the same class names. */
+:root {
+  --bg: #f4f0e8;
+  --surface: #fbf8f2;
+  --raised: #ece6d9;
+  --border: #d9d0bd;
+  --text: #242824;
+  --muted: #6b6f64;
+  --board: #f7f2e7;
+
+  --primary: #24372e;
+  --primary-strong: #1a2a22;
+  --on-primary: #f4f0e8;
+  --accent: #3f6c8c;
+  --accent-strong: #2f5673;
+  --wood: #d2a84c;
+  --success: #3f7a56;
+  --danger: #b5533c;
+  --warn: #a07a14;
+
+  --shadow-sm: 0 1px 2px rgb(36 40 36 / 0.06), 0 2px 6px rgb(36 40 36 / 0.05);
+  --shadow: 0 2px 4px rgb(36 40 36 / 0.05), 0 12px 28px -12px rgb(36 40 36 / 0.18);
+}
+.dark {
+  --bg: #141c17;
+  --surface: #1c2620;
+  --raised: #26332b;
+  --border: #34453a;
+  --text: #f1ece1;
+  --muted: #a4ad9f;
+  --board: #202b24;
+
+  --primary: #a9c7b0;
+  --primary-strong: #c1d9c6;
+  --on-primary: #17201a;
+  --accent: #8fb6d1;
+  --accent-strong: #3f6c8c;
+  --wood: #d9b35a;
+  --success: #7db08c;
+  --danger: #d9826a;
+  --warn: #d9a860;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow: 0 2px 4px rgb(0 0 0 / 0.25), 0 14px 30px -14px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-board: var(--board);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-wood: var(--wood);
+  /* semantic aliases kept from the first design system */
+  --color-teal: var(--success);
+  --color-coral: var(--danger);
+  --color-amber: var(--warn);
+  --color-forest: #24372e;
+  --color-ivory: #f4f0e8;
+  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --radius-card: 1rem;
+  --radius-sheet: 1.5rem;
+  --shadow-card: var(--shadow);
+  --shadow-soft: var(--shadow-sm);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Small uppercase label used above section titles */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Felt-like surface behind the card table */
+.table-felt {
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--primary) 9%, var(--surface)), var(--surface) 75%);
+}
+
+@keyframes gh-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-5px); }
+  40%, 60% { transform: translateX(5px); }
+}
+.animate-shake { animation: gh-shake 0.4s ease-in-out; }
+
+@keyframes gh-dice {
+  0% { transform: rotate(0deg) scale(1); }
+  40% { transform: rotate(180deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.animate-dice { animation: gh-dice 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+
+/* Quiet attention ring for "your move" targets — an outline, not a glow */
+@keyframes gh-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  100% { box-shadow: 0 0 0 7px transparent; }
+}
+.animate-ring { animation: gh-ring 1.4s ease-out infinite; }
+
+@keyframes gh-skeleton {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.skeleton {
+  border-radius: 0.6rem;
+  background: var(--raised);
+  animation: gh-skeleton 1.4s ease-in-out infinite;
+}
+
+@keyframes gh-pop {
+  0% { transform: translateY(6px) scale(0.6); opacity: 0; }
+  20% { transform: translateY(0) scale(1.1); opacity: 1; }
+  80% { transform: translateY(-4px) scale(1); opacity: 1; }
+  100% { transform: translateY(-10px) scale(0.9); opacity: 0; }
+}
+.animate-pop { animation: gh-pop 2.4s ease-out forwards; }
+
+/* Reduce motion: user setting (.reduce-motion on <html>) or OS preference */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+/* Physical-object finishes for cards and tiles: a fine paper / wood grain plus a soft light sheen. */
+.paper-grain {
+  pointer-events: none;
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.08)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .27  0 0 0 0 .2  .9 0 0 0 -.3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.wood-grain {
+  pointer-events: none;
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.06)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.015 .55' numOctaves='3' seed='6'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .2  1.7 0 0 0 -.55'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+  opacity: 0.55;
+}

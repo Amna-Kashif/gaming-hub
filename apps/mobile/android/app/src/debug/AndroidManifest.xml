@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- INTERNET is also required by the Flutter tool for hot reload / debugging. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Cleartext HTTP is allowed in DEBUG builds only, so the app can reach a local dev server
+         (http://10.0.2.2:4000 or a LAN address). Release builds must use https:// (wss). -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>

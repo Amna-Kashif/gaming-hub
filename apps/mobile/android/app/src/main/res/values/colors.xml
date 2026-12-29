@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GameHub warm ivory: the window colour shown before Flutter draws its first frame. -->
+    <color name="gh_launch_background">#F4F0E8</color>
+</resources>

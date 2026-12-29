@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "playverse-server", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start:dev", "-w", "@playverse/server"], "port": 4000 },
+    { "name": "playverse-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "@playverse/web"], "port": 3000 }
+  ]
+}
